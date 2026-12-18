@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DUCK CITY STORE</title><link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="#"><span class="mark">D</span><span>DUCK CITY<small>OFFICIAL STORE</small></span></a><nav><button class="nav active" data-view="shop">STORE</button><button class="nav" data-view="orders">MY ORDERS</button><button class="nav" data-view="redeem">REDEEM</button></nav><span class="live"><i></i> ONLINE STORE</span></header>
+<main>
+<section class="hero"><div><p class="eyebrow">DUCK CITY ROLEPLAY</p><h1>UPGRADE<br><em>YOUR CITY.</em></h1><p class="sub">เลือกแพ็กเกจที่ต้องการ แล้วรับสิทธิ์ภายในเกม</p><a class="cta" href="#products">EXPLORE STORE <b>↗</b></a></div><div class="hero-art"><div class="ring"></div><div class="hero-logo">DUCK<br><strong>CITY</strong><small>ROLEPLAY</small></div><div class="hero-tag">EST. 2026 <span>•</span> THAILAND</div></div></section>
+<div class="section-head" id="products"><div><p class="eyebrow">OFFICIAL ITEMS</p><h2>STORE <span>COLLECTION</span></h2></div><p class="muted">เลือกสินค้าเพื่อเริ่มคำสั่งซื้อ</p></div>
+<section id="productGrid" class="products"><div class="loading">กำลังโหลดสินค้า...</div></section>
+<section id="checkout" class="panel hidden"><div class="panel-head"><div><p class="eyebrow">SECURE CHECKOUT</p><h2>ชำระเงิน</h2></div><button class="close" id="closeCheckout">×</button></div><div class="checkout-grid"><div><div class="summary" id="summary"></div><label>ชื่อผู้สั่งซื้อ<input id="buyerName" maxlength="80" placeholder="ชื่อที่ใช้ติดต่อ"></label><label>Roblox Username<input id="robloxUsername" maxlength="20" placeholder="ตัวอย่าง DuckCityPlayer"></label><button id="createOrder" class="primary">สร้างคำสั่งซื้อ</button><p class="hint">กรุณาตรวจสอบ Roblox Username ให้ถูกต้องก่อนชำระเงิน</p></div><div id="paymentArea" class="payment muted">QR PromptPay จะแสดงหลังสร้างคำสั่งซื้อ</div></div></section>
+<section id="orders" class="panel hidden"><p class="eyebrow">ORDER TRACKING</p><h2>MY ORDERS</h2><div class="lookup"><input id="lookupOrder" placeholder="กรอกเลขคำสั่งซื้อ"><button id="lookupBtn" class="primary">ตรวจสอบ</button></div><div id="orderResult"></div></section>
+<section id="redeem" class="panel hidden"><p class="eyebrow">IN-GAME REDEMPTION</p><h2>REDEEM CODE</h2><p class="muted">นำโค้ดที่ได้รับหลังตรวจสอบการชำระเงิน ไปกรอกในระบบภายในเกม</p><div class="redeem-note">การ Redeem ทำผ่านระบบในเกม DUCK CITY เท่านั้น</div></section>
+</main><footer><span>DUCK CITY STORE</span><span>OFFICIAL DIGITAL GOODS</span></footer>
+<div id="toast" class="toast"></div><script src="/app.js"></script>
+</body></html>
