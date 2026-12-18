@@ -5,12 +5,31 @@ let products = [];
 let selected = null;
 let currentOrder = null;
 
+//==================================================
+// HELPERS
+//==================================================
+
+function esc(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
+}
+
+function money(value) {
+    return Number(value || 0).toLocaleString("th-TH");
+}
+
 function toast(message) {
     const element = $("toast");
     element.textContent = message;
     element.classList.add("show");
 
     clearTimeout(toast.timer);
+
     toast.timer = setTimeout(() => {
         element.classList.remove("show");
     }, 2800);
@@ -34,30 +53,36 @@ async function api(url, options = {}) {
     return data;
 }
 
-function esc(value) {
-    return String(value ?? "").replace(/[&<>"']/g, char => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#39;"
-    })[char]);
-}
+//==================================================
+// MOUSE LIGHT
+//==================================================
 
-function money(value) {
-    return Number(value || 0).toLocaleString("th-TH");
-}
+document.addEventListener("mousemove", event => {
+    document.documentElement.style.setProperty(
+        "--mouse-x",
+        event.clientX + "px"
+    );
+
+    document.documentElement.style.setProperty(
+        "--mouse-y",
+        event.clientY + "px"
+    );
+});
 
 //==================================================
 // NAVIGATION
 //==================================================
 
 function showView(name) {
-    ["checkout", "orders", "redeem"].forEach(id => {
-        $(id).classList.toggle("hidden", id !== name);
-    });
+    $("checkout").classList.add("hidden");
+    $("orders").classList.add("hidden");
 
     $("productGrid").classList.toggle(
+        "hidden",
+        name !== "shop"
+    );
+
+    $("products").classList.toggle(
         "hidden",
         name !== "shop"
     );
@@ -70,10 +95,13 @@ function showView(name) {
     });
 
     if (name === "shop") {
-        $("products").scrollIntoView({
+        window.scrollTo({
+            top: 0,
             behavior: "smooth"
         });
     } else {
+        $(name).classList.remove("hidden");
+
         $(name).scrollIntoView({
             behavior: "smooth",
             block: "start"
@@ -84,6 +112,12 @@ function showView(name) {
 document.querySelectorAll(".nav").forEach(button => {
     button.addEventListener("click", () => {
         showView(button.dataset.view);
+    });
+});
+
+$("exploreButton").addEventListener("click", () => {
+    $("products").scrollIntoView({
+        behavior: "smooth"
     });
 });
 
@@ -102,7 +136,7 @@ async function loadProducts() {
         if (!products.length) {
             grid.innerHTML = `
                 <div class="loading">
-                    ยังไม่มีสินค้าในร้านค้า
+                    NO PRODUCTS AVAILABLE
                 </div>
             `;
             return;
@@ -119,7 +153,7 @@ async function loadProducts() {
                 <p>
                     ${esc(
                         product.description ||
-                        "DUCK CITY PREMIUM DIGITAL ITEM"
+                        "DUCK CITY PREMIUM ITEM"
                     )}
                 </p>
 
@@ -141,16 +175,16 @@ async function loadProducts() {
 
         grid.querySelectorAll(".buy").forEach(button => {
             button.addEventListener("click", () => {
-                choose(button.dataset.id);
+                chooseProduct(button.dataset.id);
             });
         });
 
     } catch (error) {
-        console.error(error);
+        console.error("PRODUCT ERROR:", error);
 
         grid.innerHTML = `
             <div class="loading">
-                ไม่สามารถโหลดสินค้าได้ กรุณาลองใหม่อีกครั้ง
+                ไม่สามารถโหลดสินค้าได้ กรุณาลองใหม่
             </div>
         `;
     }
@@ -160,7 +194,7 @@ async function loadProducts() {
 // SELECT PRODUCT
 //==================================================
 
-function choose(id) {
+function chooseProduct(id) {
     selected = products.find(product =>
         String(product.id) === String(id)
     );
@@ -172,18 +206,18 @@ function choose(id) {
     $("summary").textContent =
         `${selected.name} — ฿${money(selected.price)}`;
 
-    $("paymentArea").className = "payment muted";
-
     $("paymentArea").innerHTML = `
-        <div class="payment-placeholder">DC</div>
-        <strong>AWAITING ORDER</strong>
-        <span>QR PromptPay จะแสดงหลังสร้างคำสั่งซื้อ</span>
+        <div class="payment-placeholder">
+            <div class="payment-symbol">DC</div>
+            <strong>PAYMENT METHOD</strong>
+            <span>QR PromptPay จะแสดงหลังสร้างคำสั่งซื้อ</span>
+        </div>
     `;
+
+    $("checkout").classList.remove("hidden");
 
     $("createOrder").disabled = false;
     $("createOrder").textContent = "CREATE ORDER ↗";
-
-    $("checkout").classList.remove("hidden");
 
     $("checkout").scrollIntoView({
         behavior: "smooth",
@@ -243,14 +277,12 @@ $("createOrder").addEventListener("click", async () => {
 });
 
 //==================================================
-// PAYMENT QR
+// PAYMENT
 //==================================================
 
 function renderPayment() {
     const order = currentOrder;
     const area = $("paymentArea");
-
-    area.className = "payment";
 
     area.innerHTML = `
         <div class="eyebrow">PROMPTPAY PAYMENT</div>
@@ -259,7 +291,10 @@ function renderPayment() {
             ${esc(order.orderNo)}
         </div>
 
-        <strong>ยอดชำระ ฿${money(order.amount)}</strong>
+        <p>
+            TOTAL PAYMENT
+            <strong>฿${money(order.amount)}</strong>
+        </p>
 
         ${
             order.qrDataUrl
@@ -278,7 +313,7 @@ function renderPayment() {
         }
 
         <label>
-            เลขอ้างอิง / รายละเอียดการโอน
+            เลขอ้างอิงการโอน
 
             <input
                 id="paymentRef"
@@ -287,26 +322,23 @@ function renderPayment() {
             >
         </label>
 
-        <button id="submitRef" class="primary">
+        <button id="submitRef" class="main-button">
             SUBMIT PAYMENT ↗
         </button>
 
         <p class="hint">
-            กรุณารอผู้ดูแลตรวจสอบยอดโอนก่อนรับสิทธิ์
+            หลังแจ้งชำระเงิน กรุณารอผู้ดูแลตรวจสอบ
         </p>
     `;
 
-    $("submitRef").addEventListener(
-        "click",
-        submitReference
-    );
+    $("submitRef").addEventListener("click", submitPayment);
 }
 
 //==================================================
 // SUBMIT PAYMENT REFERENCE
 //==================================================
 
-async function submitReference() {
+async function submitPayment() {
     if (!currentOrder) return;
 
     const reference = $("paymentRef").value.trim();
@@ -344,21 +376,18 @@ async function submitReference() {
                 กรุณารอผู้ดูแลตรวจสอบยอดโอน
             </p>
 
-            <button
-                class="primary"
-                id="goTrackOrder"
-            >
+            <button id="trackCurrentOrder" class="main-button">
                 TRACK MY ORDER ↗
             </button>
         `;
 
-        $("goTrackOrder").addEventListener("click", () => {
+        $("trackCurrentOrder").addEventListener("click", () => {
             $("lookupOrder").value = currentOrder.orderNo;
             showView("orders");
             lookupOrder();
         });
 
-        toast("ส่งแจ้งชำระเงินเรียบร้อย");
+        toast("แจ้งชำระเงินเรียบร้อย");
 
     } catch (error) {
         console.error(error);
@@ -404,7 +433,7 @@ async function lookupOrder() {
 
         result.innerHTML = `
             <div class="result">
-                <div class="eyebrow">ORDER DETAILS</div>
+                <div class="section-kicker">ORDER DETAILS</div>
 
                 <h3>${esc(order.product_name)}</h3>
 
@@ -433,10 +462,10 @@ async function lookupOrder() {
                 ${
                     order.status === "APPROVED"
                         ? `
-                            <p class="hint">
+                            <p>
                                 คำสั่งซื้อได้รับอนุมัติแล้ว
-                                กรุณาตรวจสอบ Redeem Code
-                                ที่ได้รับจากผู้ดูแลระบบ
+                                กรุณาตรวจสอบข้อมูลรับสิทธิ์
+                                จากช่องทางที่ร้านค้ากำหนด
                             </p>
                         `
                         : ""
@@ -445,6 +474,8 @@ async function lookupOrder() {
         `;
 
     } catch (error) {
+        console.error(error);
+
         result.innerHTML = `
             <div class="result">
                 ไม่พบคำสั่งซื้อ หรือระบบไม่พร้อมใช้งาน
@@ -453,10 +484,7 @@ async function lookupOrder() {
     }
 }
 
-$("lookupBtn").addEventListener(
-    "click",
-    lookupOrder
-);
+$("lookupBtn").addEventListener("click", lookupOrder);
 
 $("lookupOrder").addEventListener("keydown", event => {
     if (event.key === "Enter") {
@@ -465,9 +493,9 @@ $("lookupOrder").addEventListener("keydown", event => {
 });
 
 //==================================================
-// INITIALIZE
+// START
 //==================================================
 
 loadProducts();
 
-console.log("DUCK CITY STORE UI READY");
+console.log("DUCK CITY PREMIUM STORE READY");
