@@ -1,18 +1,186 @@
+
 <!doctype html>
 <html lang="th">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>DUCK CITY STORE</title><link rel="stylesheet" href="/style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090a0c">
+<title>DUCK CITY STORE | Official</title>
+<link rel="stylesheet" href="/style.css">
 </head>
 <body>
-<header class="top"><a class="brand" href="#"><span class="mark">D</span><span>DUCK CITY<small>OFFICIAL STORE</small></span></a><nav><button class="nav active" data-view="shop">STORE</button><button class="nav" data-view="orders">MY ORDERS</button><button class="nav" data-view="redeem">REDEEM</button></nav><span class="live"><i></i> ONLINE STORE</span></header>
+
+<div class="announcement">
+  <span class="announcement-dot"></span>
+  DUCK CITY OFFICIAL STORE
+  <span class="announcement-separator">/</span>
+  SECURE DIGITAL PURCHASE
+</div>
+
+<header class="top">
+  <a class="brand" href="#" onclick="showView('shop');return false">
+    <span class="mark">D</span>
+    <span class="brand-copy">DUCK CITY<small>OFFICIAL STORE</small></span>
+  </a>
+
+  <nav>
+    <button class="nav active" data-view="shop">STORE</button>
+    <button class="nav" data-view="orders">MY ORDERS</button>
+    <button class="nav" data-view="redeem">REDEEM</button>
+  </nav>
+
+  <div class="header-status">
+    <span class="status-light"></span>
+    <span>STORE ONLINE</span>
+  </div>
+</header>
+
 <main>
-<section class="hero"><div><p class="eyebrow">DUCK CITY ROLEPLAY</p><h1>UPGRADE<br><em>YOUR CITY.</em></h1><p class="sub">เลือกแพ็กเกจที่ต้องการ แล้วรับสิทธิ์ภายในเกม</p><a class="cta" href="#products">EXPLORE STORE <b>↗</b></a></div><div class="hero-art"><div class="ring"></div><div class="hero-logo">DUCK<br><strong>CITY</strong><small>ROLEPLAY</small></div><div class="hero-tag">EST. 2026 <span>•</span> THAILAND</div></div></section>
-<div class="section-head" id="products"><div><p class="eyebrow">OFFICIAL ITEMS</p><h2>STORE <span>COLLECTION</span></h2></div><p class="muted">เลือกสินค้าเพื่อเริ่มคำสั่งซื้อ</p></div>
-<section id="productGrid" class="products"><div class="loading">กำลังโหลดสินค้า...</div></section>
-<section id="checkout" class="panel hidden"><div class="panel-head"><div><p class="eyebrow">SECURE CHECKOUT</p><h2>ชำระเงิน</h2></div><button class="close" id="closeCheckout">×</button></div><div class="checkout-grid"><div><div class="summary" id="summary"></div><label>ชื่อผู้สั่งซื้อ<input id="buyerName" maxlength="80" placeholder="ชื่อที่ใช้ติดต่อ"></label><label>Roblox Username<input id="robloxUsername" maxlength="20" placeholder="ตัวอย่าง DuckCityPlayer"></label><button id="createOrder" class="primary">สร้างคำสั่งซื้อ</button><p class="hint">กรุณาตรวจสอบ Roblox Username ให้ถูกต้องก่อนชำระเงิน</p></div><div id="paymentArea" class="payment muted">QR PromptPay จะแสดงหลังสร้างคำสั่งซื้อ</div></div></section>
-<section id="orders" class="panel hidden"><p class="eyebrow">ORDER TRACKING</p><h2>MY ORDERS</h2><div class="lookup"><input id="lookupOrder" placeholder="กรอกเลขคำสั่งซื้อ"><button id="lookupBtn" class="primary">ตรวจสอบ</button></div><div id="orderResult"></div></section>
-<section id="redeem" class="panel hidden"><p class="eyebrow">IN-GAME REDEMPTION</p><h2>REDEEM CODE</h2><p class="muted">นำโค้ดที่ได้รับหลังตรวจสอบการชำระเงิน ไปกรอกในระบบภายในเกม</p><div class="redeem-note">การ Redeem ทำผ่านระบบในเกม DUCK CITY เท่านั้น</div></section>
-</main><footer><span>DUCK CITY STORE</span><span>OFFICIAL DIGITAL GOODS</span></footer>
-<div id="toast" class="toast"></div><script src="/app.js"></script>
-</body></html>
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-label"><span></span> DUCK CITY ROLEPLAY EXPERIENCE</div>
+    <h1>MAKE YOUR<br><em>OWN LEGACY.</em></h1>
+    <p class="hero-description">
+      ยกระดับประสบการณ์ในเมืองของคุณ<br>
+      เลือกสิทธิพิเศษและไอเทมที่เหมาะกับคุณ
+    </p>
+    <a href="#products" class="hero-button">
+      EXPLORE COLLECTION <span>↗</span>
+    </a>
+    <div class="hero-footnote">
+      <span>01</span> PREMIUM DIGITAL ITEMS
+      <i></i>
+      OFFICIAL DUCK CITY
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="visual-grid"></div>
+    <div class="visual-circle circle-one"></div>
+    <div class="visual-circle circle-two"></div>
+    <div class="visual-glow"></div>
+    <div class="visual-logo">
+      <span>DUCK</span>
+      <strong>CITY</strong>
+      <small>ROLEPLAY</small>
+    </div>
+    <div class="visual-caption">EST. 2026 — THAILAND</div>
+    <div class="visual-index">DC / 001</div>
+  </div>
+</section>
+
+<section class="benefits">
+  <div class="benefit">
+    <span class="benefit-number">01</span>
+    <div><strong>OFFICIAL STORE</strong><small>ร้านค้าอย่างเป็นทางการ</small></div>
+  </div>
+  <div class="benefit">
+    <span class="benefit-number">02</span>
+    <div><strong>SECURE PAYMENT</strong><small>ชำระเงินผ่าน PromptPay</small></div>
+  </div>
+  <div class="benefit">
+    <span class="benefit-number">03</span>
+    <div><strong>IN-GAME REDEEM</strong><small>รับสิทธิ์ผ่านระบบภายในเกม</small></div>
+  </div>
+</section>
+
+<section class="store-section" id="products">
+  <div class="section-heading">
+    <div>
+      <div class="eyebrow">THE COLLECTION / 2026</div>
+      <h2>STORE <span>COLLECTION</span></h2>
+      <p>เลือกแพ็กเกจที่ต้องการเพื่อเริ่มคำสั่งซื้อ</p>
+    </div>
+    <div class="collection-count">
+      <span>DC</span>
+      OFFICIAL ITEMS
+    </div>
+  </div>
+
+  <section id="productGrid" class="products">
+    <div class="loading"><span></span> กำลังโหลดสินค้า...</div>
+  </section>
+</section>
+
+<section id="checkout" class="panel hidden">
+  <div class="panel-heading">
+    <div>
+      <div class="eyebrow">SECURE CHECKOUT / 01</div>
+      <h2>CHECKOUT</h2>
+      <p>กรอกข้อมูลเพื่อสร้างคำสั่งซื้อ</p>
+    </div>
+    <button class="close" id="closeCheckout">×</button>
+  </div>
+
+  <div class="checkout-grid">
+    <div class="checkout-form">
+      <div class="form-section-title">CUSTOMER INFORMATION</div>
+      <div class="summary" id="summary"></div>
+
+      <label>ชื่อผู้สั่งซื้อ
+        <input id="buyerName" maxlength="80" placeholder="ชื่อที่ใช้ติดต่อ">
+      </label>
+
+      <label>ROBLOX USERNAME
+        <input id="robloxUsername" maxlength="20" placeholder="กรอก Roblox Username">
+      </label>
+
+      <button id="createOrder" class="primary">
+        CREATE ORDER <span>↗</span>
+      </button>
+
+      <p class="hint">กรุณาตรวจสอบ Username ให้ถูกต้องก่อนยืนยันคำสั่งซื้อ</p>
+    </div>
+
+    <div class="payment-wrap">
+      <div class="form-section-title">PAYMENT INFORMATION</div>
+      <div id="paymentArea" class="payment muted">
+        <div class="payment-placeholder">DC</div>
+        <strong>AWAITING ORDER</strong>
+        <span>QR PromptPay จะแสดงหลังสร้างคำสั่งซื้อ</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="orders" class="panel hidden">
+  <div class="eyebrow">ORDER MANAGEMENT / 02</div>
+  <h2>MY ORDERS</h2>
+  <p class="panel-description">ตรวจสอบสถานะคำสั่งซื้อของคุณด้วยเลขคำสั่งซื้อ</p>
+
+  <div class="lookup">
+    <input id="lookupOrder" placeholder="กรอกเลขคำสั่งซื้อ เช่น DC...">
+    <button id="lookupBtn" class="primary">TRACK ORDER ↗</button>
+  </div>
+  <div id="orderResult"></div>
+</section>
+
+<section id="redeem" class="panel hidden">
+  <div class="eyebrow">DIGITAL REDEMPTION / 03</div>
+  <h2>REDEEM CODE</h2>
+  <p class="panel-description">รับโค้ดหลังจากคำสั่งซื้อได้รับการตรวจสอบและอนุมัติ</p>
+
+  <div class="redeem-layout">
+    <div class="redeem-symbol">DC</div>
+    <div>
+      <strong>IN-GAME REDEMPTION</strong>
+      <p>นำ Redeem Code ที่ได้รับไปกรอกในระบบแลกรหัสภายในเกม DUCK CITY</p>
+      <div class="redeem-note">การแลกรหัสทำผ่านระบบภายในเกมเท่านั้น</div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="footer-brand"><span>D</span> DUCK CITY STORE</div>
+  <div>OFFICIAL DIGITAL GOODS <i></i> THAILAND</div>
+  <div class="footer-copy">© 2026 DUCK CITY ROLEPLAY</div>
+</footer>
+
+<div id="toast" class="toast"></div>
+
+<script src="/app.js"></script>
+</body>
+</html>
