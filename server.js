@@ -6,16 +6,18 @@ import { createClient } from "@supabase/supabase-js";
 import promptpay from "promptpay-qr";
 import QRCode from "qrcode";
 import crypto from "node:crypto";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 
 const app = express();
 const PORT = Number(process.env.PORT || 10000);
 
 //==================================================
-// DUCK CITY STORE V3
+// DUCK CITY STORE V3.1
 // ROOT FILE STRUCTURE
 //==================================================
 
-const ROOT = process.cwd();
+const ROOT = path.dirname(fileURLToPath(import.meta.url));
 
 const required = [
     "SUPABASE_URL",
@@ -87,6 +89,9 @@ const hash = value =>
 const randomCode = () =>
     `DUCK-${crypto.randomBytes(4).toString("hex").toUpperCase()}-${crypto.randomBytes(3).toString("hex").toUpperCase()}`;
 
+const sendFile = (res, filename) =>
+    res.sendFile(path.join(ROOT, filename));
+
 //==================================================
 // AUTH
 //==================================================
@@ -140,24 +145,33 @@ const dbReady = (req, res, next) => {
 };
 
 //==================================================
-// ROOT WEBSITE FILES
-// ไม่ต้องใช้โฟลเดอร์ public
+// WEBSITE FILES
+// ทุกไฟล์อยู่หน้าแรก GitHub
 //==================================================
 
 app.get("/", (req, res) => {
-    res.sendFile(ROOT + "/index.html");
+    sendFile(res, "index.html");
 });
 
 app.get("/index.html", (req, res) => {
-    res.sendFile(ROOT + "/index.html");
+    sendFile(res, "index.html");
 });
 
 app.get("/style.css", (req, res) => {
-    res.sendFile(ROOT + "/style.css");
+    sendFile(res, "style.css");
 });
 
 app.get("/app.js", (req, res) => {
-    res.sendFile(ROOT + "/app.js");
+    sendFile(res, "app.js");
+});
+
+//==================================================
+// DUCK CITY LOGO
+//==================================================
+
+app.get("/duck-city-logo.png", (req, res) => {
+    res.type("png");
+    sendFile(res, "duck-city-logo.png");
 });
 
 //==================================================
@@ -196,7 +210,7 @@ app.get("/api/health", (req, res) => {
     res.json({
         ok: true,
         service: "DUCK CITY STORE",
-        version: "3.0.0"
+        version: "3.1.0"
     });
 });
 
@@ -294,7 +308,7 @@ app.post("/api/orders", dbReady, async (req, res) => {
         const payload = promptpay(
             process.env.PROMPTPAY_ID,
             {
-                amount: product.price
+                amount: Number(product.price)
             }
         );
 
@@ -351,6 +365,8 @@ app.post(
             .maybeSingle();
 
         if (error) {
+            console.error(error);
+
             return res.status(500).json({
                 error: "UPDATE_FAILED"
             });
@@ -479,7 +495,9 @@ app.post(
             user = await getRobloxUser(
                 order.roblox_username
             );
-        } catch {
+        } catch (error) {
+            console.error(error);
+
             return res.status(502).json({
                 error: "ROBLOX_LOOKUP_FAILED"
             });
@@ -616,6 +634,22 @@ app.post(
 );
 
 //==================================================
+// ERROR HANDLER
+//==================================================
+
+app.use((err, req, res, next) => {
+    console.error("[SERVER ERROR]", err);
+
+    if (res.headersSent) {
+        return next(err);
+    }
+
+    res.status(500).json({
+        error: "INTERNAL_SERVER_ERROR"
+    });
+});
+
+//==================================================
 // 404
 //==================================================
 
@@ -631,8 +665,9 @@ app.use((req, res) => {
 
 app.listen(PORT, () => {
     console.log("==================================");
-    console.log("DUCK CITY STORE V3");
+    console.log("DUCK CITY STORE V3.1");
     console.log("Website: ROOT FILE MODE");
+    console.log("Logo: duck-city-logo.png");
     console.log("API: READY");
     console.log("PORT:", PORT);
     console.log("==================================");
